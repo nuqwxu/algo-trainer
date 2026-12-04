@@ -587,6 +587,64 @@ a.btn--primary { color: #fff; }
 .history__score.is-full { color: var(--ok); background: var(--success-l); }
 .history__empty { color: var(--muted); margin: 0; font-size: .93rem; padding: 16px; border: 1.5px dashed var(--border-strong); border-radius: 12px; text-align: center; }
 
+/* ---------- Анимации кнопок: наведение и нажатие ---------- */
+.btn, .option, .btn-visual, .btn-hint, .v-sound, .nav-toggle {
+  position: relative; overflow: hidden; isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform .22s cubic-bezier(.34, 1.56, .64, 1),
+    box-shadow .22s var(--ease), background-color .2s, border-color .2s, color .2s;
+}
+
+/* Наведение: подъём и тень */
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn--primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(4, 120, 87, .65); }
+.btn--secondary:hover, .btn--ghost:hover, .btn--light:hover { box-shadow: 0 10px 22px -12px rgba(31, 41, 55, .35); }
+.option:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(4, 120, 87, .45); }
+.option:hover:not(:disabled) .option__key { transform: scale(1.08); }
+.option__key { transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), background-color .2s, color .2s; }
+.btn-visual:hover, .btn-hint:hover:not(:disabled), .v-sound:hover {
+  transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(31, 41, 55, .4);
+}
+.nav-toggle:hover { background: var(--fill); transform: scale(1.05); }
+
+/* Стрелки внутри кнопок и ссылок сдвигаются */
+.btn > span[aria-hidden="true"], .back-link > span[aria-hidden="true"] { display: inline-block; transition: transform .25s var(--ease); }
+.btn:hover > span[aria-hidden="true"] { transform: translateX(4px); }
+.back-link:hover > span[aria-hidden="true"] { transform: translateX(-4px); }
+
+/* Ссылки меню и подвала */
+.site-nav__link { transition: color .2s, background-color .2s, transform .15s var(--ease); }
+.site-nav__link:active { transform: scale(.95); }
+.site-footer__links a { position: relative; }
+.site-footer__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px;
+  background: var(--primary); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease);
+}
+.site-footer__links a:hover::after { transform: scaleX(1); }
+.brand__mark { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.brand:hover .brand__mark { transform: rotate(-8deg) scale(1.08); }
+
+/* Нажатие: «вдавливание» */
+.btn:active:not(:disabled),
+.option:active:not(:disabled),
+.btn-visual:active, .btn-hint:active:not(:disabled), .v-sound:active,
+.nav-toggle:active {
+  transform: translateY(0) scale(.96);
+  transition-duration: .08s;
+}
+.option:active:not(:disabled) { transform: scale(.985); }
+.back-link:active { transform: scale(.96); }
+
+/* Волна от точки нажатия (создаётся в js/app.js) */
+.ripple {
+  position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: currentColor; opacity: .22; transform: scale(0);
+  animation: ripple .55s var(--ease) forwards;
+}
+.btn--primary .ripple { background: #fff; opacity: .35; }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
 /* ---------- Меньше движения ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -594,4 +652,9 @@ a.btn--primary { color: #fff; }
   .js .reveal { opacity: 1; transform: none; }
   .mock { transform: none; }
   .confetti { display: none; }
+  .btn:hover, .btn:active, .option:hover, .option:active, .btn-visual:hover, .btn-visual:active,
+  .btn-hint:hover, .btn-hint:active, .v-sound:hover, .v-sound:active, .nav-toggle:hover, .nav-toggle:active,
+  .site-nav__link:active, .back-link:active, .brand:hover .brand__mark, .option:hover .option__key,
+  .btn:hover > span[aria-hidden="true"], .back-link:hover > span[aria-hidden="true"] { transform: none !important; }
+  .ripple { display: none; }
 }

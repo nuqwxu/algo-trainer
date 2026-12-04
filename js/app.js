@@ -86,6 +86,25 @@
     if (a && a.getAttribute("href") === (location.hash || "#")) route();
   });
 
+  // Волна от точки нажатия на кнопках (делегирование: работает и для перерисованных кнопок)
+  var RIPPLE = ".btn, .option, .btn-visual, .btn-hint, .v-sound, .nav-toggle";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.addEventListener("pointerdown", function (e) {
+    if (reduce && reduce.matches) return;
+    var host = e.target.closest && e.target.closest(RIPPLE);
+    if (!host || host.disabled) return;
+    var rect = host.getBoundingClientRect();
+    var size = Math.max(rect.width, rect.height) * 2;
+    var x = (e.clientX || rect.left + rect.width / 2) - rect.left - size / 2;
+    var y = (e.clientY || rect.top + rect.height / 2) - rect.top - size / 2;
+    var wave = document.createElement("span");
+    wave.className = "ripple";
+    wave.setAttribute("aria-hidden", "true");
+    wave.style.cssText = "width:" + size + "px;height:" + size + "px;left:" + x + "px;top:" + y + "px";
+    host.appendChild(wave);
+    setTimeout(function () { if (wave.parentNode) wave.parentNode.removeChild(wave); }, 650);
+  });
+
   window.addEventListener("hashchange", route);
   route();
 })();
