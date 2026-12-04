@@ -107,9 +107,26 @@
       }
     } else {
       var ok = st.feedback.isCorrect;
+      var hasVisual = typeof Visuals !== "undefined" && Visuals.has(st.question.id);
+      var visualBox = hasVisual ? el("div", { className: "feedback__visual", id: "visual" }) : null;
+      var showBtn = hasVisual ? el("button", {
+        type: "button", id: "show-visual", className: "btn-visual", "aria-controls": "visual"
+      }, ["▶ Покажи наглядно"]) : null;
+      if (showBtn) {
+        var qid = st.question.id;
+        // Анимация — локальное состояние экрана, тренажёр не меняется, render() не нужен
+        showBtn.addEventListener("click", function () {
+          Visuals.play(qid, visualBox);
+          showBtn.textContent = "↻ Показать ещё раз";
+        });
+      }
       nodes.push(el("div", { className: "feedback " + (ok ? "feedback--ok" : "feedback--bad") }, [
         el("p", { className: "feedback__title", text: ok ? "Верно!" : "Неверно" }),
-        el("p", { className: "feedback__text", text: st.feedback.explanation })
+        el("div", { className: "feedback__row" }, [
+          el("p", { className: "feedback__text", text: st.feedback.explanation }),
+          showBtn
+        ]),
+        visualBox
       ]));
       var isLast = st.round.index === st.round.total - 1;
       nodes.push(el("div", { className: "actions" }, [
@@ -150,7 +167,7 @@
       : "Вы исправили все ошибки. Попыток: " + attempts + ". Отличная работа!";
     return [
       el("div", { className: "result" }, [
-        confetti(),
+        typeof Visuals !== "undefined" ? Visuals.confetti() : null,
         el("p", { className: "result__emoji", "aria-hidden": "true", text: "🎉" }),
         el("h1", { id: "screen-title", className: "finished-title", text: "Поздравляем! Тренажёр пройден" }),
         r ? el("p", { className: "result__score" }, [
@@ -164,21 +181,7 @@
     ];
   }
 
-  function confetti() {
-    var colors = ["#4f46e5", "#7c3aed", "#db2777", "#10b981", "#f59e0b", "#0ea5e9"];
-    var box = el("div", { className: "confetti", "aria-hidden": "true" });
-    for (var i = 0; i < 36; i++) {
-      box.appendChild(el("i", {
-        style: "left:" + (Math.random() * 100).toFixed(1) + "%;" +
-          "background:" + colors[i % colors.length] + ";" +
-          "animation-delay:" + (Math.random() * 0.5).toFixed(2) + "s;" +
-          "animation-duration:" + (1.4 + Math.random() * 1.2).toFixed(2) + "s"
-      }));
-    }
-    return box;
-  }
-
-    function renderHistory(st) {
+  function renderHistory(st) {
     historyEl.textContent = "";
     if (st.history.length === 0) {
       historyEl.appendChild(el("p", { className: "history__empty", text: "Пока нет завершённых раундов." }));
@@ -209,6 +212,7 @@
   }
 
   function render() {
+    if (typeof Visuals !== "undefined") Visuals.stop();
     var st = trainer.getState();
     var phaseKey = st.phase + "|" + st.round.type + st.round.number + "|" + st.round.index;
     var nodes;
