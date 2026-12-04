@@ -29,7 +29,7 @@
   --ok-soft: var(--success-l);
   --bad: var(--error);
   --bad-soft: var(--error-l);
-  --focus: #F59E0B;
+  --focus: var(--hint); /* кольцо фокуса, контраст ≥ 3:1 */
 
 
   --radius: 18px;
