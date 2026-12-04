@@ -7,8 +7,8 @@
   --card:      #FFFFFF; /* карточка вопроса */
   --text:      #1F2937; /* основной текст */
   --muted:     #6B7280; /* подписи, прогресс */
-  --primary:   #4F46E5; /* кнопки, выбранный ответ (индиго) */
-  --primary-l: #EEF2FF; /* фон выбранного варианта */
+  --primary:   #047857; /* кнопки, выбранный ответ (изумрудно-зелёный) */
+  --primary-l: #ECFDF5; /* фон выбранного варианта */
   --success:   #15803D; /* «Верно» */
   --success-l: #DCFCE7;
   --error:     #B91C1C; /* «Неверно» */
@@ -23,7 +23,7 @@
   --fill: var(--bg);
   --muted-strong: var(--muted);
   --accent: var(--primary);
-  --accent-hover: #4338CA; /* наведение на --primary */
+  --accent-hover: #065F46; /* наведение на --primary */
   --accent-soft: var(--primary-l);
   --ok: var(--success);
   --ok-soft: var(--success-l);
@@ -87,10 +87,10 @@ main:focus { outline: none; }
 
 .btn--primary {
   color: #fff; background: var(--primary);
-  box-shadow: 0 8px 20px -8px rgba(79, 70, 229, .55);
+  box-shadow: 0 8px 20px -8px rgba(4, 120, 87, .55);
   width: 100%;
 }
-.btn--primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 12px 26px -10px rgba(79, 70, 229, .6); }
+.btn--primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 12px 26px -10px rgba(4, 120, 87, .6); }
 .btn--primary:disabled { background: var(--border); color: var(--muted-strong); box-shadow: none; cursor: not-allowed; }
 a.btn--primary { color: #fff; }
 @media (min-width: 600px) { .btn--primary { width: auto; min-width: 200px; } }
@@ -395,14 +395,14 @@ a.btn--primary { color: #fff; }
   background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 16px; cursor: pointer;
   transition: border-color .2s, background-color .2s, transform .2s var(--ease), box-shadow .2s;
 }
-.option:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); box-shadow: 0 8px 20px -10px rgba(79, 70, 229, .45); }
+.option:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); box-shadow: 0 8px 20px -10px rgba(4, 120, 87, .45); }
 .option__key {
   flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 11px;
   background: var(--fill); color: var(--muted-strong); font-weight: 800; font-size: .95rem; transition: background-color .2s, color .2s;
 }
 .option__text { flex: 1; }
 .option__mark { flex: none; font-weight: 700; font-size: .85rem; padding: 4px 10px; border-radius: 999px; }
-.option.is-selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(79, 70, 229, .12); }
+.option.is-selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(4, 120, 87, .12); }
 .option.is-selected .option__key { background: var(--primary); color: #fff; }
 .option:disabled { cursor: default; }
 .option.is-correct { border-color: var(--success); background: var(--ok-soft); box-shadow: 0 0 0 4px rgba(21, 128, 61, .12); }

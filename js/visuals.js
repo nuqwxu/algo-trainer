@@ -220,7 +220,7 @@ var Visuals = (function () {
 
   /* ---------- Конфетти (2–3 с) ---------- */
   function confetti() {
-    var colors = ["#4f46e5", "#7c3aed", "#db2777", "#10b981", "#f59e0b", "#0ea5e9"];
+    var colors = ["#047857", "#15803D", "#34D399", "#A7F3D0", "#B45309", "#FCD34D"];
     var box = h("div", "confetti");
     box.setAttribute("aria-hidden", "true");
     if (reducedMotion()) return box;
