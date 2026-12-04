@@ -18,6 +18,16 @@
     for (var r2 = 0; r2 < revealEls.length; r2++) revealEls[r2].classList.add("is-visible");
   }
 
+  // Версия в подвале (константа VERSION из js/version.js)
+  var versionEl = document.getElementById("app-version");
+  if (versionEl && typeof VERSION !== "undefined") {
+    var link = document.createElement("a");
+    link.href = "https://github.com/nuqwxu/algo-trainer/commit/" + VERSION.sha;
+    link.textContent = VERSION.sha;
+    versionEl.appendChild(document.createTextNode("Версия " + VERSION.number + " · "));
+    versionEl.appendChild(link);
+  }
+
   var views = {
     home: document.getElementById("view-home"),
     trainer: document.getElementById("view-trainer")
@@ -38,7 +48,9 @@
     var changed = name !== current;
 
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
-    document.title = name === "trainer" ? "Тренажёр — АлгоТренажёр" : "Тренажёр по алгоритмам";
+    document.title = name === "trainer"
+      ? "Тренажёр — АлгоТренажёр"
+      : "АлгоТренажёр — алгоритмы для школьников: переменные, циклы, условия";
 
     for (var i = 0; i < links.length; i++) {
       var href = links[i].getAttribute("href").slice(1);

@@ -365,12 +365,22 @@ a.btn--primary { color: #fff; }
 }
 .back-link:hover { color: var(--text); }
 
-.layout { display: grid; gap: 18px; padding-top: 14px; padding-bottom: 56px; max-width: 1040px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 14px; padding-bottom: 56px; max-width: 1040px; }
+.layout > * { min-width: 0; }
 @media (min-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr) 290px; align-items: start; } }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); padding: 22px; }
 @media (min-width: 600px) { .card { padding: 34px; } }
 .screen:focus { outline: none; }
+
+/* Плавный переход между экранами тренажёра: 180 мс */
+.screen.is-entering { animation: screen-in .18s ease-out; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* Заголовок получает фокус программно после смены экрана */
+.screen-title { scroll-margin-top: 96px; border-radius: 8px; }
+.screen-title:focus { outline: none; }
+.screen-title:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 @keyframes enter { from { opacity: 0; transform: translateY(6px); } }
 
 .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
@@ -416,7 +426,6 @@ a.btn--primary { color: #fff; }
 
 .feedback {
   display: grid; gap: 4px; border-radius: 16px; padding: 16px 18px 16px 58px; margin-bottom: 24px; position: relative;
-  animation: enter .35s var(--ease);
 }
 .feedback::before {
   position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 28px; height: 28px;
@@ -435,7 +444,7 @@ a.btn--primary { color: #fff; }
 .hint { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
 
 /* Итог раунда и финал */
-.result { position: relative; text-align: center; padding: 16px 0 8px; animation: enter .4s var(--ease); }
+.result { position: relative; text-align: center; padding: 16px 0 8px; }
 .result__label { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px; background: var(--fill); color: var(--muted-strong); font-weight: 700; font-size: .85rem; }
 .result__score {
   margin: 0 0 10px; font-size: clamp(3.6rem, 14vw, 5.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.05em;
@@ -474,7 +483,7 @@ a.btn--primary { color: #fff; }
 .feedback__visual { margin-top: 10px; }
 .v-box {
   padding: 18px; border-radius: 14px; background: #fff; border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm); animation: enter .3s var(--ease);
+  box-shadow: var(--shadow-sm); animation: enter .18s var(--ease);
 }
 .v-step, .v-part { opacity: 0; transition: opacity .4s var(--ease), transform .4s var(--ease); }
 .v-step { transform: translateY(6px); }
@@ -484,11 +493,17 @@ a.btn--primary { color: #fff; }
 .v-trace { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1rem; }
 .v-trace th { text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 0 10px 8px; border-bottom: 1px solid var(--border); }
 .v-trace td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.v-trace td code { white-space: nowrap; }
+@media (max-width: 420px) {
+  .v-trace th, .v-trace td { padding-left: 6px; padding-right: 6px; }
+  .v-trace__n { width: 2.2em; }
+  .v-trace__x { width: 2.6em; }
+}
 .v-trace tr:last-child td { border-bottom: 0; }
 .v-trace code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; background: var(--fill); padding: 2px 8px; border-radius: 6px; }
 .v-trace .v-part { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; color: var(--accent); }
 .v-trace__n { width: 3.2em; color: var(--muted); font-weight: 700; }
-.v-trace__x { width: 3.5em; text-align: center; font-size: 1.25rem; font-weight: 800; font-family: ui-monospace, "SF Mono", Menlo, monospace; border-radius: 10px; position: relative; }
+.v-trace__x { width: 3.5em; text-align: center; font-size: 1.25rem; font-weight: 800; font-family: ui-monospace, "SF Mono", Menlo, monospace; position: relative; }
 .v-old { transition: opacity .3s, transform .3s; display: inline-block; }
 .v-old.is-gone { opacity: 0; transform: translateY(-10px); position: absolute; left: 0; right: 0; }
 .v-new { color: var(--ok); }
@@ -567,7 +582,7 @@ a.btn--primary { color: #fff; }
 .hints__list:not(:empty) { margin-top: 14px; }
 .hints__item {
   padding: 12px 16px; border-radius: 14px; background: var(--hint-l); border: 1px solid var(--hint); border-left: 4px solid var(--hint);
-  animation: enter .3s var(--ease);
+  animation: enter .18s var(--ease);
 }
 .hints__item:focus { outline: none; }
 .hints__item:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -586,6 +601,27 @@ a.btn--primary { color: #fff; }
 .history__score { font-weight: 800; font-variant-numeric: tabular-nums; padding: 2px 10px; border-radius: 999px; background: var(--fill); }
 .history__score.is-full { color: var(--ok); background: var(--success-l); }
 .history__empty { color: var(--muted); margin: 0; font-size: .93rem; padding: 16px; border: 1.5px dashed var(--border-strong); border-radius: 12px; text-align: center; }
+
+/* ---------- Диалог «Сбросить прогресс?» ---------- */
+.btn--danger { background: var(--error); color: #fff; box-shadow: 0 8px 20px -8px rgba(185, 28, 28, .5); }
+.btn--danger:hover:not(:disabled) { background: #991B1B; transform: translateY(-2px); }
+.dialog {
+  width: min(440px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border); border-radius: 22px;
+  background: var(--card); color: var(--text); box-shadow: var(--shadow-lg);
+}
+.dialog[open] { animation: dialog-in .18s ease-out; }
+.dialog::backdrop { background: rgba(31, 41, 55, .45); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.dialog__body { padding: 26px; }
+.dialog__title { margin: 0 0 8px; font-size: 1.3rem; letter-spacing: -.02em; }
+.dialog__text { margin: 0 0 22px; color: var(--muted); }
+.dialog__actions { display: flex; flex-wrap: wrap-reverse; gap: 10px; justify-content: flex-end; }
+.dialog__actions .btn { flex: 1 1 140px; min-width: 0; }
+@media (min-width: 480px) { .dialog__actions .btn { flex: 0 0 auto; } }
+
+.site-footer__version { margin: 0; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.site-footer__version a { color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.site-footer__version a:hover { color: var(--primary); }
 
 /* ---------- Анимации кнопок: наведение и нажатие ---------- */
 .btn, .option, .btn-visual, .btn-hint, .v-sound, .nav-toggle {

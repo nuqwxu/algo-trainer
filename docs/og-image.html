@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<!-- Исходник картинки для превью ссылок (docs/og-image.png, 1200×630). Перегенерировать: снимок этой страницы в окне 1200×630. -->
+<title>og-image</title>
+<style>
+  :root { --bg:#F7F8FC; --card:#FFFFFF; --text:#1F2937; --muted:#6B7280; --primary:#047857; --primary-l:#ECFDF5; --success:#15803D; --success-l:#DCFCE7; --hint:#B45309; --hint-l:#FEF3C7; --border:#E5E7EB; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 56px 56px; }
+  .wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding: 64px 72px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 30px; letter-spacing: -.02em; margin-bottom: 34px; }
+  .mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--primary); color: #fff; font: 700 22px ui-monospace, Menlo, monospace; }
+  .brand b { color: var(--primary); }
+  h1 { font-size: 64px; line-height: 1.04; letter-spacing: -.04em; font-weight: 800; margin-bottom: 24px; }
+  h1 span { color: var(--primary); }
+  p { font-size: 25px; color: var(--muted); line-height: 1.4; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 26px; padding: 30px; box-shadow: 0 30px 60px -24px rgba(31,41,55,.25); display: grid; gap: 12px; }
+  .chip { justify-self: start; padding: 6px 14px; border-radius: 999px; background: var(--primary-l); color: var(--primary); font-weight: 700; font-size: 17px; }
+  .q { font-weight: 800; font-size: 23px; margin: 4px 0 6px; }
+  .opt { padding: 14px 18px; border: 2px solid var(--border); border-radius: 14px; font-weight: 600; font-size: 20px; display: flex; justify-content: space-between; }
+  .opt.ok { border-color: var(--success); background: var(--success-l); }
+  .opt.ok span { color: var(--success); font-weight: 800; }
+  .hint { padding: 12px 16px; border-radius: 14px; background: var(--hint-l); color: var(--hint); font-weight: 700; font-size: 18px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <div class="brand"><span class="mark">{ }</span><span>Алго<b>Тренажёр</b></span></div>
+      <h1>Алгоритмы — <span>понятно и&nbsp;по&nbsp;шагам</span></h1>
+      <p>Переменные, циклы и условия. Пояснение после каждого ответа, подсказки и повтор только ошибок.</p>
+    </div>
+    <div class="card">
+      <span class="chip">● Основная попытка</span>
+      <div class="q">x = 3, затем x = x + 2. Чему равно x?</div>
+      <div class="opt">А&nbsp;&nbsp;3</div>
+      <div class="opt ok">Б&nbsp;&nbsp;5 <span>✓</span></div>
+      <div class="opt">В&nbsp;&nbsp;6</div>
+      <div class="hint">💡 Подсказка: присваивание работает справа налево</div>
+    </div>
+  </div>
+</body>
+</html>

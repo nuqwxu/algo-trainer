@@ -3,10 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Тренажёр по основам алгоритмов для школьников: присваивание, циклы, условия. Мгновенные пояснения и работа над ошибками.">
+  <title>АлгоТренажёр — алгоритмы для школьников: переменные, циклы, условия</title>
+  <meta name="description" content="Бесплатный тренажёр по основам алгоритмов для школьников: присваивание, циклы и условия. Пояснение после каждого ответа, подсказки и повтор только ошибок.">
   <meta name="theme-color" content="#047857">
-  <title>Тренажёр по алгоритмам</title>
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="canonical" href="https://nuqwxu.github.io/algo-trainer/">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="АлгоТренажёр">
+  <meta property="og:title" content="АлгоТренажёр — алгоритмы понятно и по шагам">
+  <meta property="og:description" content="Присваивание, циклы и условия: пояснение после каждого ответа, подсказки и повтор только ошибок. Хакатон Co-Pilot, кейс EdTech.">
+  <meta property="og:url" content="https://nuqwxu.github.io/algo-trainer/">
+  <meta property="og:image" content="https://nuqwxu.github.io/algo-trainer/docs/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="АлгоТренажёр: карточка вопроса с вариантами ответа">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -202,16 +219,29 @@
       <div class="site-footer__meta">
         <p class="site-footer__copy">Хакатон Co-Pilot · кейс EdTech</p>
         <p class="site-footer__ai">Подсказки подготовлены с помощью ИИ и проверены командой Carpe Diem</p>
+        <p class="site-footer__version" id="app-version"></p>
       </div>
     </div>
   </footer>
 
   <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/data.js?v=9"></script>
-  <script src="js/trainer.js?v=9"></script>
-  <script src="js/visuals.js?v=9"></script>
-  <script src="js/ui.js?v=9"></script>
-  <script src="js/app.js?v=9"></script>
+  <dialog id="reset-dialog" class="dialog" aria-labelledby="reset-title" aria-describedby="reset-desc">
+    <form method="dialog" class="dialog__body">
+      <h2 id="reset-title" class="dialog__title">Сбросить прогресс?</h2>
+      <p id="reset-desc" class="dialog__text">Текущий раунд не завершён. Ответы и история попыток будут удалены, тренажёр начнётся с первого вопроса.</p>
+      <div class="dialog__actions">
+        <button type="submit" value="cancel" class="btn btn--secondary" autofocus>Отмена</button>
+        <button type="submit" value="reset" class="btn btn--danger">Сбросить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/version.js?v=10"></script>
+  <script src="js/data.js?v=10"></script>
+  <script src="js/trainer.js?v=10"></script>
+  <script src="js/visuals.js?v=10"></script>
+  <script src="js/ui.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>
