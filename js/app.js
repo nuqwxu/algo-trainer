@@ -3,6 +3,21 @@
  * Хэш-маршруты работают и при открытии файла двойным кликом, и на GitHub Pages.
  */
 (function () {
+  document.documentElement.classList.add("js");
+
+  // Плавное появление блоков при прокрутке
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    for (var r = 0; r < revealEls.length; r++) io.observe(revealEls[r]);
+  } else {
+    for (var r2 = 0; r2 < revealEls.length; r2++) revealEls[r2].classList.add("is-visible");
+  }
+
   var views = {
     home: document.getElementById("view-home"),
     trainer: document.getElementById("view-trainer")

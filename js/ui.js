@@ -150,6 +150,7 @@
       : "Вы исправили все ошибки. Попыток: " + attempts + ". Отличная работа!";
     return [
       el("div", { className: "result" }, [
+        confetti(),
         el("p", { className: "result__emoji", "aria-hidden": "true", text: "🎉" }),
         el("h1", { id: "screen-title", className: "finished-title", text: "Поздравляем! Тренажёр пройден" }),
         r ? el("p", { className: "result__score" }, [
@@ -163,7 +164,21 @@
     ];
   }
 
-  function renderHistory(st) {
+  function confetti() {
+    var colors = ["#4f46e5", "#7c3aed", "#db2777", "#10b981", "#f59e0b", "#0ea5e9"];
+    var box = el("div", { className: "confetti", "aria-hidden": "true" });
+    for (var i = 0; i < 36; i++) {
+      box.appendChild(el("i", {
+        style: "left:" + (Math.random() * 100).toFixed(1) + "%;" +
+          "background:" + colors[i % colors.length] + ";" +
+          "animation-delay:" + (Math.random() * 0.5).toFixed(2) + "s;" +
+          "animation-duration:" + (1.4 + Math.random() * 1.2).toFixed(2) + "s"
+      }));
+    }
+    return box;
+  }
+
+    function renderHistory(st) {
     historyEl.textContent = "";
     if (st.history.length === 0) {
       historyEl.appendChild(el("p", { className: "history__empty", text: "Пока нет завершённых раундов." }));

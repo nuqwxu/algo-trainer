@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Тренажёр по основам алгоритмов для школьников: присваивание, циклы, условия. Мгновенные пояснения и работа над ошибками.">
-  <meta name="theme-color" content="#3b3fd8">
+  <meta name="theme-color" content="#0a0b1a">
   <title>Тренажёр по алгоритмам</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -40,14 +40,15 @@
     <!-- ===== Главная ===== -->
     <div id="view-home" class="view">
       <section class="hero">
+        <div class="hero__bg" aria-hidden="true"><span class="hero__orb hero__orb--a"></span><span class="hero__orb hero__orb--b"></span></div>
         <div class="wrap hero__inner">
           <div class="hero__copy">
-            <p class="eyebrow">Хакатон Co-Pilot · EdTech</p>
+            <p class="pill"><span class="pill__dot" aria-hidden="true"></span>Хакатон Co-Pilot · кейс EdTech</p>
             <h1 class="hero__title">Алгоритмы — <span class="text-gradient">понятно и по шагам</span></h1>
             <p class="hero__lead">Короткие задания на присваивание, циклы и условия. Мгновенное пояснение после каждого ответа и повтор только тех вопросов, где была ошибка.</p>
             <div class="hero__actions">
               <a class="btn btn--primary btn--lg" href="#trainer">Начать тренировку <span aria-hidden="true">→</span></a>
-              <a class="btn btn--secondary btn--lg" href="#how">Как это работает</a>
+              <a class="btn btn--glass btn--lg" href="#how">Как это работает</a>
             </div>
             <ul class="hero__stats" aria-label="Коротко о тренажёре">
               <li><strong>3</strong><span>базовые темы</span></li>
@@ -59,7 +60,7 @@
           <div class="hero__visual" aria-hidden="true">
             <div class="mock">
               <div class="mock__top">
-                <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+                <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__url">algo-trainer · вопрос 1 из 3</span>
               </div>
               <div class="mock__body">
                 <span class="chip">Основная попытка</span>
@@ -70,34 +71,37 @@
                 <div class="mock__fb"><b>Верно!</b> К прежнему значению 3 прибавили 2.</div>
               </div>
             </div>
-            <div class="float-card float-card--a"><b>2 из 3</b><span>итог раунда</span></div>
-            <div class="float-card float-card--b"><b>Повтор № 1</b><span>только ошибки</span></div>
+            <div class="float-card float-card--a"><i class="float-card__icon">★</i><div><b>2 из 3</b><span>итог раунда</span></div></div>
+            <div class="float-card float-card--b"><i class="float-card__icon float-card__icon--b">↻</i><div><b>Повтор № 1</b><span>только ошибки</span></div></div>
           </div>
         </div>
       </section>
 
       <section class="section" id="topics" aria-labelledby="topics-title">
         <div class="wrap">
-          <header class="section__head">
+          <header class="section__head reveal">
             <p class="eyebrow">Темы</p>
             <h2 id="topics-title" class="section__title">Три кирпичика любого алгоритма</h2>
             <p class="section__lead">С них начинается программирование на любом языке — от Python до блок-схем.</p>
           </header>
           <div class="grid grid--3">
-            <article class="feature">
+            <article class="feature reveal">
               <div class="feature__icon" aria-hidden="true">x=</div>
               <h3 class="feature__title">Присваивание</h3>
               <p class="feature__text">Как переменная хранит значение и что происходит, когда мы его меняем.</p>
+              <code class="feature__code">x = x + 2</code>
             </article>
-            <article class="feature">
+            <article class="feature reveal">
               <div class="feature__icon feature__icon--b" aria-hidden="true">↻</div>
               <h3 class="feature__title">Циклы</h3>
               <p class="feature__text">Сколько раз выполнится действие внутри команды «повторить N раз».</p>
+              <code class="feature__code">повторить 4 раза: …</code>
             </article>
-            <article class="feature">
+            <article class="feature reveal">
               <div class="feature__icon feature__icon--c" aria-hidden="true">≥</div>
               <h3 class="feature__title">Условия</h3>
               <p class="feature__text">Строгие и нестрогие неравенства: попадает ли граничное значение.</p>
+              <code class="feature__code">если балл ≥ 70</code>
             </article>
           </div>
         </div>
@@ -105,27 +109,27 @@
 
       <section class="section section--alt" id="how" aria-labelledby="how-title">
         <div class="wrap">
-          <header class="section__head">
+          <header class="section__head reveal">
             <p class="eyebrow">Как это работает</p>
             <h2 id="how-title" class="section__title">Учимся на своих ошибках</h2>
           </header>
           <ol class="steps">
-            <li class="step">
+            <li class="step reveal">
               <span class="step__num" aria-hidden="true">1</span>
               <h3 class="step__title">Отвечаете</h3>
               <p class="step__text">Выбираете вариант и подтверждаете ответ.</p>
             </li>
-            <li class="step">
+            <li class="step reveal">
               <span class="step__num" aria-hidden="true">2</span>
               <h3 class="step__title">Видите пояснение</h3>
               <p class="step__text">Сразу видно, верно ли, и почему именно так.</p>
             </li>
-            <li class="step">
+            <li class="step reveal">
               <span class="step__num" aria-hidden="true">3</span>
               <h3 class="step__title">Получаете итог</h3>
               <p class="step__text">После раунда — счёт «N из M» и запись в истории.</p>
             </li>
-            <li class="step">
+            <li class="step reveal">
               <span class="step__num" aria-hidden="true">4</span>
               <h3 class="step__title">Повторяете ошибки</h3>
               <p class="step__text">Новый раунд только по неверным ответам — до полного результата.</p>
@@ -136,12 +140,12 @@
 
       <section class="section" id="about" aria-labelledby="about-title">
         <div class="wrap about">
-          <div>
+          <div class="reveal">
             <p class="eyebrow">О проекте</p>
             <h2 id="about-title" class="section__title">Сделано для школы</h2>
             <p class="section__lead">Проект для школьного хакатона Co-Pilot, кейс EdTech. Подходит ученикам, которые только начинают программировать, и учителям информатики для разминки на уроке.</p>
           </div>
-          <ul class="checklist">
+          <ul class="checklist reveal">
             <li>Работает в браузере, без установки и регистрации</li>
             <li>Удобно с телефона: крупные кнопки</li>
             <li>Можно пройти с клавиатуры, есть поддержка экранных дикторов</li>
@@ -152,7 +156,10 @@
 
       <section class="cta-band" aria-labelledby="cta-title">
         <div class="wrap cta-band__inner">
-          <h2 id="cta-title" class="cta-band__title">Готовы проверить себя?</h2>
+          <div>
+            <h2 id="cta-title" class="cta-band__title">Готовы проверить себя?</h2>
+            <p class="cta-band__text">Три вопроса, пара минут — и вы точно знаете, где разобраться получше.</p>
+          </div>
           <a class="btn btn--light btn--lg" href="#trainer">Начать тренировку <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -198,9 +205,9 @@
 
   <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/trainer.js?v=2"></script>
-  <script src="js/ui.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/trainer.js?v=3"></script>
+  <script src="js/ui.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
