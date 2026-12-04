@@ -371,6 +371,9 @@ a.btn--primary { color: #fff; }
 .site-footer__links a { color: var(--night-muted); text-decoration: none; transition: color .2s; }
 .site-footer__links a:hover { color: #fff; }
 .site-footer__copy { margin: 0; font-size: .88rem; color: #8b90b0; }
+.site-footer__meta { display: grid; gap: 4px; }
+@media (min-width: 900px) { .site-footer__meta { text-align: right; } }
+.site-footer__ai { margin: 0; font-size: .78rem; color: #8b90b0; }
 
 /* ---------- Появление при прокрутке ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease), box-shadow .3s; }
@@ -579,6 +582,29 @@ a.btn--primary { color: #fff; }
   transition: opacity .35s, transform .35s var(--ease);
 }
 .v-line__note.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Подсказки ---------- */
+.hints { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--border-strong); }
+.hints__bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn-hint {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 18px;
+  font: inherit; font-size: .95rem; font-weight: 700; color: #8a4b00; cursor: pointer;
+  background: #fff8e6; border: 1.5px solid #f5c76b; border-radius: 999px;
+  transition: background-color .2s, border-color .2s, transform .2s var(--ease);
+}
+.btn-hint:hover:not(:disabled) { background: #ffefc2; border-color: #e0a12c; transform: translateY(-1px); }
+.btn-hint:disabled { color: var(--muted); background: #f1f2f8; border-color: var(--border); cursor: default; }
+.hints__count { color: var(--muted); font-size: .88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hints__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hints__list:not(:empty) { margin-top: 14px; }
+.hints__item {
+  padding: 12px 16px; border-radius: 14px; background: #fffbef; border: 1px solid #f7dc9c; border-left: 4px solid #f59e0b;
+  animation: enter .3s var(--ease);
+}
+.hints__item:focus { outline: none; }
+.hints__item:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hints__level { display: block; font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #9a5b00; margin-bottom: 2px; }
+.hints__text { margin: 0; color: #2a2e45; }
 
 /* История */
 @media (min-width: 860px) { .history { position: sticky; top: 88px; } }

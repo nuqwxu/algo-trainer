@@ -13,6 +13,23 @@
   var LETTERS = ["А", "Б", "В", "Г", "Д", "Е"];
   var lastPhaseKey = "";
 
+  // Подсказки — состояние экрана, а не тренажёра: на баллы не влияют
+  var MAX_HINTS = 3;
+  var hintLevel = 0;
+  var hintKey = null;
+
+  function hintsFor(id) {
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (QUESTIONS[i].id === id) return (QUESTIONS[i].hints || []).slice(0, MAX_HINTS);
+    }
+    return [];
+  }
+
+  function restartAll() {
+    hintKey = null;
+    trainer.restart();
+  }
+
   function el(tag, attrs, children) {
     var node = document.createElement(tag);
     if (attrs) {
@@ -105,6 +122,8 @@
       if (st.selected === null) {
         nodes.push(el("p", { className: "hint", text: "Выберите вариант ответа, чтобы подтвердить." }));
       }
+      var hints = hintsFor(st.question.id);
+      if (hints.length) nodes.push(renderHints(hints));
     } else {
       var ok = st.feedback.isCorrect;
       var hasVisual = typeof Visuals !== "undefined" && Visuals.has(st.question.id);
@@ -137,6 +156,35 @@
       ]));
     }
     return nodes;
+  }
+
+  function renderHints(hints) {
+    var levels = ["Намёк", "Наводящий вопрос", "Разбор"];
+    var all = hintLevel >= hints.length;
+    var btn = el("button", {
+      type: "button", id: "hint-btn", className: "btn-hint", "aria-controls": "hints",
+      disabled: all,
+      onclick: function () {
+        if (hintLevel < hints.length) hintLevel++;
+        render();
+        var b = document.getElementById("hint-btn");
+        var last = document.getElementById("hint-" + hintLevel);
+        if (b && !b.disabled) b.focus(); else if (last) last.focus();
+      }
+    }, [all ? "💡 Все подсказки открыты" : "💡 Подсказка"]);
+    var count = el("span", { className: "hints__count", text: hintLevel + " из " + hints.length });
+
+    var list = el("ol", { className: "hints__list", id: "hints", "aria-live": "polite" },
+      hints.slice(0, hintLevel).map(function (text, i) {
+        return el("li", { className: "hints__item", id: "hint-" + (i + 1), tabindex: "-1" }, [
+          el("span", { className: "hints__level", text: "Подсказка " + (i + 1) + " · " + (levels[i] || "") }),
+          el("p", { className: "hints__text", text: text })
+        ]);
+      }));
+    return el("div", { className: "hints" }, [
+      el("div", { className: "hints__bar" }, [btn, count]),
+      list
+    ]);
   }
 
   function renderRoundResult(st) {
@@ -175,7 +223,7 @@
         ]) : null,
         el("p", { className: "result__text", text: text }),
         el("div", { className: "actions" }, [
-          el("button", { type: "button", id: "again", className: "btn btn--primary", onclick: act(trainer.restart) }, ["Пройти ещё раз"])
+          el("button", { type: "button", id: "again", className: "btn btn--primary", onclick: act(restartAll) }, ["Пройти ещё раз"])
         ])
       ])
     ];
@@ -214,6 +262,8 @@
   function render() {
     if (typeof Visuals !== "undefined") Visuals.stop();
     var st = trainer.getState();
+    var qKey = st.round.type + st.round.number + "|" + st.round.index;
+    if (qKey !== hintKey) { hintKey = qKey; hintLevel = 0; } // новый вопрос — подсказки сброшены
     var phaseKey = st.phase + "|" + st.round.type + st.round.number + "|" + st.round.index;
     var nodes;
 
@@ -239,7 +289,7 @@
     lastPhaseKey = phaseKey;
   }
 
-  restartBtn.addEventListener("click", act(trainer.restart));
+  restartBtn.addEventListener("click", act(restartAll));
 
   // Быстрые клавиши: 1–9 — выбрать вариант
   document.addEventListener("keydown", function (e) {

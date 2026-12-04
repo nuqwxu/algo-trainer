@@ -139,5 +139,14 @@ test("next() вне фазы feedback ничего не делает", function 
   assert.deepStrictEqual(t.getState(), before);
 });
 
+test("у каждого вопроса 3 подсказки, подсказки не попадают в getState", function () {
+  QUESTIONS.forEach(function (q) {
+    assert.ok(Array.isArray(q.hints) && q.hints.length === 3, "вопрос " + q.id);
+    q.hints.forEach(function (h) { assert.ok(typeof h === "string" && h.length > 0); });
+  });
+  var st = createTrainer(QUESTIONS).getState();
+  assert.deepStrictEqual(Object.keys(st.question).sort(), ["id", "options", "text"]);
+});
+
 console.log("\nИтого: пройдено " + passed + ", упало " + failed);
 if (failed > 0) process.exit(1);
