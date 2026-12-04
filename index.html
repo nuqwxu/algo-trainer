@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Тренажёр по основам алгоритмов: присваивание, циклы, условия.">
+  <title>Тренажёр по алгоритмам</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к заданию</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">{ }</span>
+        <span class="brand__name">Тренажёр по алгоритмам</span>
+      </div>
+      <button type="button" id="restart" class="btn btn--ghost">Начать заново</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <section id="screen" class="card screen" aria-labelledby="screen-title" tabindex="-1">
+      <noscript><p>Для работы тренажёра включите JavaScript.</p></noscript>
+    </section>
+
+    <aside class="card history" aria-labelledby="history-title">
+      <h2 id="history-title" class="history__title">История</h2>
+      <div id="history"></div>
+    </aside>
+  </main>
+
+  <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/trainer.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
