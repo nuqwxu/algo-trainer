@@ -225,6 +225,7 @@
   // Быстрые клавиши: 1–9 — выбрать вариант
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (screenEl.closest("[hidden]")) return; // тренажёр сейчас не на экране
     var st = trainer.getState();
     if (st.phase !== "question") return;
     var n = parseInt(e.key, 10);
